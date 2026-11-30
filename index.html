@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080911">
+<title>微尘入楚</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css?v=zun-1">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true">
+  <canvas id="ambient-flow"></canvas>
+</div>
+<main>
+  <header class="gallery-header"><h1>微尘入楚</h1><nav id="models" aria-label="选择文物"></nav></header>
+  <section class="stage" id="stage" aria-labelledby="artifact-title">
+    <h2 id="artifact-title">粒子展台</h2>
+    <canvas id="canvas" tabindex="0" aria-label="文物粒子。按回车触发互动，按方向键旋转。" aria-describedby="gesture-guide"></canvas>
+    <aside class="gesture-demo" id="gesture-guide" aria-label="手势示范" hidden>
+      <div class="gesture-demo__art" aria-hidden="true">
+        <span class="gesture-demo__track"></span>
+        <span class="gesture-demo__target"></span>
+        <span class="gesture-demo__cursor"></span>
+      </div>
+      <div class="gesture-demo__copy">
+        <span class="gesture-demo__title">手势示范</span>
+        <span class="gesture-demo__action" id="gesture-mouse"></span>
+        <span class="gesture-demo__action" id="gesture-touch"></span>
+      </div>
+    </aside>
+    <span id="approach-indicator" aria-hidden="true" hidden></span>
+    <p id="interaction-hint" hidden></p>
+    <p id="status" role="status" aria-live="polite">正在载入微尘…</p>
+    <button id="retry" hidden>重试</button>
+  </section>
+  <footer aria-label="粒子控制">
+    <div class="flow-actions" role="group" aria-label="聚散与流动">
+      <button id="scatter" class="primary" disabled>散开</button>
+      <button id="pause" hidden>暂停流动</button>
+    </div>
+    <div class="artifact-actions" role="group" aria-label="文物细节">
+      <div id="inspection-stops"></div>
+      <button id="drum-sound" aria-pressed="false" hidden>开启鼓声</button>
+      <button id="source-button" hidden>原照对照</button>
+    </div>
+  </footer>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <div class="source-head"><h2 id="source-title">原照对照</h2><form method="dialog"><button>关闭</button></form></div>
+    <div id="source-choices"></div>
+    <img id="source-photo" alt="">
+    <p id="source-caption"></p>
+    <a id="source-link" target="_blank" rel="noreferrer">查看馆方资料 ↗</a>
+  </dialog>
+</main>
+<script type="module" src="./ambient-flow.js?v=indigo-2"></script>
+<script type="module" src="./preview.js?v=public-2"></script>
+</body>
+</html>
